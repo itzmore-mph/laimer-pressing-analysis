@@ -1,0 +1,18 @@
+# Environment
+.venv/
+.env
+
+# Data (StatsBomb Open Data, downloaded and cached by the notebook)
+data/
+
+# Report build intermediate
+report/report.html
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
