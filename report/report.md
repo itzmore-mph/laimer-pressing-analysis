@@ -2,7 +2,11 @@
 title: "Konrad Laimer at EURO 2024: a lot of pressing, an average regain rate"
 ---
 
-<p class="byline">Moritz Philipp Haaf · Soccermatics Pro, Project 1 · Data: StatsBomb Open Data, UEFA EURO 2024</p>
+<p class="byline">Moritz Philipp Haaf · Soccermatics Pro, Project 1 · Data: StatsBomb Open Data, UEFA EURO 2024<br>For the coaching staff of a pressing team that is assessing Laimer as a central midfielder</p>
+
+::: summary
+**In short.** Laimer pressed more often than almost 90% of the central and defensive midfielders at EURO 2024, but his pressures were followed by Austria winning the ball back about as often as a typical midfielder's. What he brings is volume, not a higher success rate, and in Austria that volume was shared with Nicolas Seiwald in a team built to press.
+:::
 
 ## The question
 
@@ -38,12 +42,14 @@ Laimer played 283 minutes in Austria's four matches. He is compared with the 55 
 
 **Figure 2** shows where he pressed. A quarter of his pressures came in the attacking third, more than is typical for a midfielder, mostly when he played on the right wing. Only one of these high pressures was followed by a quick regain. Most of his regains came from pressing deep in Austria's own third, although two of those seven came after an opponent's shot that ended in a goal kick. A high pressure can still help the team by forcing a long ball or a rushed pass, but event data does not record that, so the figure only shows where the ball was actually won back quickly.
 
+**When he pressed.** For a midfielder in a Rangnick team, surprisingly little of his pressing was counterpressing: only 14% of his pressures came within five seconds of Austria losing the ball, against 18% of all pressures at the tournament. Most of his pressing came later in the opponent's possession.
+
 ## What this means for a coach
 
-- **Laimer brings pressing volume.** In these four matches he kept up one of the highest pressing rates of any midfielder at the tournament.
-- **Do not expect his pressures to win the ball more often than another midfielder's.** His contribution to regains comes from pressing more often, not from a higher success rate.
-- **Read his numbers as part of Austria's plan.** Seiwald matched him and Austria pressed as a team, so the volume reflects the system as much as the player.
-- **Next step: video of his high pressures.** This would show whether they forced long balls or mistakes that the event data does not capture.
+- **Pick him for pressing volume in central midfield.** Over four matches he kept up one of the highest pressing rates of any midfielder at the tournament, most of it as a defensive midfielder and in the middle third.
+- **Judge him on how often he presses, not on how often a single pressure wins the ball.** His pressures were followed by a regain about as often as anyone else's. His extra regains come from pressing more, so he adds most in a game plan that asks midfielders to press often.
+- **Expect this volume in a system like Austria's.** He pressed this much in a team that pressed as a unit, next to a partner who pressed just as much. In a team that defends deeper, these numbers may not carry over.
+- **Check his high pressing on video before using him further forward.** Only one of his 18 pressures in the attacking third was followed by a quick regain. Video would show whether those pressures forced long balls or mistakes that event data does not record.
 
 ## Conclusion
 
@@ -60,21 +66,21 @@ At EURO 2024, Laimer stood out through how often he pressed, not through how oft
 | | Hypothesis | Result | Verdict |
 |---|------|------|--|
 | H1 Intensity | Top quarter of midfielders in adjusted pressures per 90 | 24 per 90, 7th of 55 (89th percentile) | Supported |
-| H2 Effectiveness | Regain rate between the 25th and 75th percentile | 17%, 25th of 55 (56th percentile) | Supported |
+| H2 Effectiveness | Regain rate between the 25th and 75th percentile | 17%, 25th of 55 (56th percentile) | Not contradicted |
 | H3 Team context | Austria in the top six of 24 teams; Laimer in the top half of Austria's players | Austria 5th; Laimer 4th of 18, level with Seiwald | Supported |
 
 **Metrics.**
 
-- *Adjusted pressures per 90:* pressures × 0.5 / opponent's share of passes, per match, summed and divided by minutes played × 90. Minutes come from line-ups, substitutions and red cards.
+- *Adjusted pressures per 90:* pressures × 0.5 / opponent's share of passes, per match, summed, divided by minutes played and multiplied by 90. Minutes come from line-ups, substitutions and red cards.
 - *Regain rate:* the share of pressures followed by a regain for the pressing team within 5 seconds.
 - *Pressures followed by a regain* count pressures, not balls won. Austria had 127 such pressures but won the ball back 90 times. Laimer's 12 belong to 12 different regains.
 
-**Regain rule.** A pressure counts if it was made while the opponent had the ball and the pressing team won it within 5 seconds. Winning it means one of two things: the team's action ended the opponent's possession (for example a tackle), or its own new possession started. Kick-offs after a goal are excluded. I checked the rule by hand on event sequences. An earlier version used only the start of the new possession. It gave Laimer 8 regains instead of 12, which puts him slightly below the tournament rate instead of slightly above. H2 holds under both versions. About one regain in six at the tournament came after an opponent's shot, for example a goal kick after a miss (2 of Laimer's 12). Without these his rate is 14% against a median of 14% (55th percentile), so H2 is unchanged.
+**Regain rule.** A pressure counts if it was made while the opponent had the ball and the pressing team won it within 5 seconds. Winning it means one of two things: the team's action ended the opponent's possession (for example a tackle), or its own new possession started. Kick-offs after a goal are excluded. I checked the rule by hand on event sequences. An earlier version used only the start of the new possession. It gave Laimer 8 regains instead of 12 (11% against a median of 14%, 33rd percentile), so H2 holds under both versions. About 16% of all regains at the tournament came after an opponent's shot, for example a goal kick after a miss (2 of Laimer's 12). Without these his rate is 14% against a median of 14% (55th percentile), so H2 is unchanged.
 
 **Comparison group and robustness.** The group is players whose most frequent position is central or defensive midfield and who played at least 180 minutes (55 players). With at least 270 minutes (34 players), Laimer is at the 91st percentile for intensity and the 53rd for regain rate, so H1 and H2 are unchanged.
 
 **Uncertainty (H2).** The 95% interval for his regain rate runs from 8% to 26% (normal approximation). It contains the median of 16%, so his rate cannot be separated from a typical midfielder's. With four matches, no further tests were used.
 
-**Limitations.** The sample is four matches and 283 minutes. The results show association, not cause, because regains are collective. Event data does not reward pressures that force a back pass or a long ball. A quarter of his pressures came while he played as a right winger.
+**Limitations.** The sample is four matches and 283 minutes. The results show association, not cause, because regains are collective. Event data does not reward pressures that force a back pass or a long ball. A quarter of his pressures came while he played as a right winger. Possession is estimated from each team's share of passes, and first-half stoppage time is not counted in the minutes.
 
 <p class="attribution">Data: StatsBomb Open Data (github.com/statsbomb/open-data). Figures made with mplsoccer and Matplotlib.</p>

@@ -15,7 +15,7 @@ h2 { font-size: 12pt; margin: 12pt 0 4pt 0; }
 p, li { margin: 3pt 0; }
 ul, ol { padding-left: 16pt; margin: 3pt 0; }
 
-img { display: block; width: 80%; margin: 6pt auto 2pt auto; }
+img { display: block; width: 68%; margin: 6pt auto 2pt auto; }
 .caption { font-size: 8.5pt; color: #666666; margin: 0 0 8pt 0; }
 
 table { border-collapse: collapse; font-size: 9pt; margin: 4pt 0 6pt 0; }
@@ -25,3 +25,5 @@ th, td { border-bottom: 1px solid #dddddd; padding: 2pt 6pt; text-align: left; v
 .attribution { font-size: 8.5pt; color: #666666; margin-top: 10pt; }
 code { font-size: 9pt; }
 .fig { break-inside: avoid; page-break-inside: avoid; }
+.summary { background: #eef4fc; border-left: 3pt solid #257de0; padding: 5pt 9pt; margin: 6pt 0 8pt 0; }
+.summary p { margin: 0; }
