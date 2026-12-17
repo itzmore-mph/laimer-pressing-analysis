@@ -2,7 +2,7 @@
 title: "Konrad Laimer at EURO 2024: a lot of pressing, an average regain rate"
 ---
 
-<p class="byline">Moritz Philipp Haaf · Soccermatics Pro, Project 1 · Data: StatsBomb Open Data, UEFA EURO 2024<br>For the coaching staff of a pressing team that is assessing Laimer as a central midfielder</p>
+<p class="byline">Moritz Philipp Haaf · Soccermatics Pro, Project 1 · Data: StatsBomb Open Data, UEFA EURO 2024<br>Coach Report</p>
 
 ::: summary
 **In short.** Laimer pressed more often than almost 90% of the central and defensive midfielders at EURO 2024, but his pressures were followed by Austria winning the ball back about as often as a typical midfielder's. What he brings is volume, not a higher success rate, and in Austria that volume was shared with Nicolas Seiwald in a team built to press.
