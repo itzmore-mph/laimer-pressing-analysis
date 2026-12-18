@@ -1,76 +1,91 @@
 # Konrad Laimer's pressing at EURO 2024
 
-This project compares how often Konrad Laimer pressed at UEFA EURO 2024, and how often Austria won the ball back after his pressures, with the tournament's central and defensive midfielders. It uses StatsBomb Open Data and is Project 1 of Soccermatics Pro.
+How often did Konrad Laimer press at UEFA EURO 2024, and how often did Austria win the ball back quickly after his pressures? This project compares him with the tournament's 55 central and defensive midfielders using StatsBomb Open Data. It is Project 1 of Twelve's Soccermatics Pro course.
 
-**Research question:** does Laimer stand out through how often he presses, how often a regain follows, or both?
+**Deliverable:** [report/report.pdf](report/report.pdf), a single self-contained PDF.
 
-![Laimer pressed more than most midfielders, but a regain followed his pressures no more often than for the typical midfielder](figures/fig1_intensity_vs_regain_rate.png)
+- **Pages 1 and 2, player analysis for a coach:** football context and starting hypothesis, Figure 1 (pressing volume against quick-regain rate for the 55 midfielders), the verdict on each hypothesis, Figure 2 (pitch map of where he pressed) and three practical implications.
+- **Pages 3 and 4, appendix:** short definitions, Laimer against the comparison group, match-by-match, position and pitch-third tables, the eight pressures followed by a quick regain, and Austria's team pressing.
 
-The coach report is [report/report.pdf](report/report.pdf): two pages and a one-page method appendix. The full analysis, including definitions, checks, limitations and a decision log, is in [laimer_pressing_analysis.ipynb](laimer_pressing_analysis.ipynb).
+The method, validation, sensitivity checks, uncertainty interval and limitations are documented in the notebook, not in the PDF.
+
+![Laimer against the 55 midfielders: pressing volume against quick-regain rate](figures/fig1_volume_vs_regain_rate.png)
 
 ## Findings in brief
 
-- **How often he presses.** He made 24.3 pressures per 90 minutes, adjusted to 50% possession. The median midfielder made 15.9. He ranks 7th of 55 midfielders, at the 89th percentile. Counting only his minutes in central midfield, he is still 7th.
-- **How often a regain follows.** He made 61 pressures while the opponent had the ball, and 8 of them (13.1%) were followed by an Austria regain within 5 seconds. The median is 15.0%, which puts him 30th of 55, at the 47th percentile. The 95% Wilson interval runs from 7% to 24%, so his rate cannot be told apart from a typical midfielder's.
-- **Both together.** After the possession adjustment he had 2.6 regain-associated pressures per 90, against a median of 2.1 (20th of 55). His volume makes up for a slightly below-median rate, but it does not make him stand out.
-- **Team context.** Austria rank 3rd of the 24 teams for possession-adjusted pressures per 90. His midfield partner Nicolas Seiwald pressed at the same level, with 24.4 per 90 and a 15.2% regain rate.
-- **Robustness.** The regain-rate conclusion holds in every check, with Laimer between the 33rd and the 47th percentile:
-  - including regains that followed an opponent shot;
-  - timing the regain at the start of the new possession;
-  - counting all pressures in the denominator;
-  - using a 270-minute threshold.
+- **Pressing volume.** 24.3 pressures per 90 minutes, adjusted to 50% possession, against a midfield median of 15.9: 7th of 55. Still 7th counting only his central-midfield minutes.
+- **Quick-regain rate.** 8 of his 61 pressures made while the opponent had the ball (13.1%) were followed by an Austria regain within 5 seconds, against a median of 15.0% (30th of 55). The 95% Wilson interval (6.8% to 23.8%) includes the median, so his rate cannot be told apart from a typical midfielder's. That does not mean the two are equal.
+- **Team context.** Austria were 3rd of 24 teams for adjusted pressing volume. Nicolas Seiwald pressed as much as Laimer (24.4 per 90) with a similar rate (15.2%).
+- **Zones.** 4 of his 8 pressures followed by a quick regain were in Austria's defensive third (4 of 13 there, against 1 of 14 in the attacking third). The numbers are small, and four of the eight came in one 37-minute spell on the right wing against France.
 
-These findings come from four matches and 283 minutes. They show association, not cause: a regain after his pressure does not mean he won the ball himself.
+These findings come from four matches and 283 minutes. They show association, not cause: a regain after his pressure is a team outcome, not a ball he necessarily won himself.
+
+## Status
+
+| | |
+|---|---|
+| **Implemented and validated** | Data loading and caching, pressure and regain detection with hand-checked sequences, playing time and possession adjustment, benchmarking against the 55 midfielders and 24 teams, sensitivity checks, Wilson interval, all report figures and tables, PDF build. |
+| **Not implemented (out of scope)** | A role-adjusted comparison group, a possession-time (instead of pass-share) adjustment, and the video follow-up suggested in the report (whether his advanced pressures forced long balls or rushed decisions without an immediate regain). |
 
 ## Method in brief
 
-| Step | Choice | Notebook section |
-|---|---|---|
-| Regain | A pressure made while the opponent has the ball, followed by a new StatsBomb possession of the pressing team that is not a kick-off after a goal, with no opponent shot in between. The ball must be won within 5 s of the pressure (StatsBomb timestamp, same period). It counts as won at the pressing team's last on-ball action before its possession, such as a tackle, otherwise at the start of its possession. Non-ball events such as injury stoppages are skipped. | 8, 9 |
-| Regain rate | Regain-associated pressures / pressures made while the opponent had the ball | 11 |
-| Playing time | Starting XI, substitutions and red cards, measured on the match clock. Laimer's minutes per position come from tactical shifts. | 10 |
-| Possession adjustment | pressures × 0.5 / opponent's share of passes, per match. This applies to all per-90 volume metrics. Teams are compared per 90 minutes, because five matches went to extra time. | 10, 11, 12 |
-| Comparison group | Players whose most frequent position is central or defensive midfield, with at least 180 minutes (n = 55) | 12 |
-| Uncertainty | 95% Wilson interval for the regain rate | 12 |
+| Step | Choice |
+|---|---|
+| Regain | A pressure made while the opponent has the ball is *regain-associated* if the next possession is the pressing team's (not a kick-off after a goal), the opponent does not shoot in between, and the ball is won within 5 s of the pressure. The ball counts as won at the pressing team's last on-ball action before its possession, otherwise at the start of that possession. |
+| Regain rate | Regain-associated pressures / pressures made while the opponent had the ball. |
+| Possession adjustment | Per match: pressures × 0.5 / opponent's share of passes. Teams are compared per 90 minutes because five matches went to extra time. |
+| Playing time | Starting XI, substitutions and red cards on the match clock; minutes per position from tactical shifts. |
+| Comparison group | Most frequent position is central or defensive midfield, at least 180 minutes (n = 55). |
+| Uncertainty | 95% Wilson interval for the regain rate; sensitivity checks for the regain definition, the denominator, a 270-minute threshold and his central-midfield minutes. |
+
+The notebook's decision log lists every choice, the alternatives and the reasons.
 
 ## Data
 
 - **Source:** [StatsBomb Open Data](https://github.com/statsbomb/open-data), UEFA Euro 2024 (competition 55, season 282, all 51 matches). Penalty shoot-outs are excluded.
 - **Access:** `mplsoccer.Sbopen`.
-- **Caching:** On the first run the notebook downloads all 51 matches and saves them to `data/` as pickle files, which takes a few minutes. Later runs read the cache. `data/` is not in the repository.
+- **Caching:** the first run downloads all 51 matches and saves them to `data/` as pickle files. Later runs read the cache. `data/` is not in the repository.
+- **Leakage and validation:** this is a descriptive analysis with no predictive model, so there is no train/test leakage. Validation consists of hand-read event sequences, tournament-wide consistency checks and sensitivity analyses (notebook Sections 9 and 12).
 
-Data provided by Hudl StatsBomb. Figures carry the attribution "Data: StatsBomb Open Data".
+Data provided by Hudl StatsBomb. Every figure carries the attribution.
 
 ## Setup
 
 You need Python 3.12.
 
 ```bash
-python -m venv .venv
+python -m venv .venv            # or: uv venv --python 3.12 .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt # or: uv pip install -r requirements.txt
 ```
 
-Then open `laimer_pressing_analysis.ipynb` in Jupyter or VS Code and run all cells from the project root. The notebook writes the two report figures to `figures/`.
+## Reproducing the report
+
+1. Run all cells of `laimer_pressing_analysis.ipynb` from the project root (Jupyter or VS Code). Section 14 writes the three figures to `figures/` and the tables to `report/tables/`.
+2. Build the PDF. This needs [pandoc](https://pandoc.org/) and Google Chrome:
+
+   ```bash
+   python report/build_report.py
+   ```
+
+   The script inserts the tables into `report/report.md`, converts it to HTML with pandoc and prints it to `report/report.pdf` with headless Chrome. Set the `PANDOC` or `CHROME` environment variables if either program is not on the default path.
+
+The numbers in the appendix tables come straight from the notebook. The numbers in the report text were checked against the notebook state.
+
+The figures and the report use Avenir Next, which ships with macOS. On other systems the figures fall back to Arial and the report to Helvetica Neue or Arial, so line breaks may differ slightly.
 
 ## Structure
 
 ```text
 laimer_pressing_analysis.ipynb   full analysis (Sections 1-15 and decision log)
-figures/                         the two report figures, written by Section 14
+figures/
+  fig1_volume_vs_regain_rate.png report Figure 1: volume against regain rate for the 55 midfielders
+  fig2_pressure_map.png          report Figure 2: where he pressed (61 eligible pressures)
+  figA1_team_pressing.png        appendix Figure A1: team pressing volume, 24 teams
 report/
-  report.md, report.css          coach report (source)
-  report.pdf                     coach report (built)
+  report.md, report.css          report source
+  tables/                        tables written by the notebook (the appendix uses five of them)
+  build_report.py                builds report.pdf
+  report.pdf                     the submission
 requirements.txt
 ```
-
-## Building the PDF
-
-This step needs [pandoc](https://pandoc.org/) and Google Chrome. Run it from `report/`:
-
-```bash
-pandoc report.md -s --embed-resources --css report.css -o report.html
-chrome --headless=new --no-pdf-header-footer --print-to-pdf=report.pdf report.html
-```
-
-On Windows, call Chrome by its full path, for example `"C:\Program Files\Google\Chrome\Application\chrome.exe"`, and pass an absolute `file:///` URL of `report.html`.

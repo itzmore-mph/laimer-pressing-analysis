@@ -5,8 +5,9 @@
 # Data (StatsBomb Open Data, downloaded and cached by the notebook)
 data/
 
-# Report build intermediate
+# Report build intermediates
 report/report.html
+report/report.expanded.md
 
 # Python / Jupyter
 __pycache__/
